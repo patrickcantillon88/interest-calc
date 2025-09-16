@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investment Widgets</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1 class="main-title">Investment ROI Calculator</h1>
+
+  <div class="carousel-wrapper">
+	<button class="carousel-arrow left" onclick="scrollCarousel(-1)">&#8592;</button>
+
+	<div class="carousel-viewport">
+	  <div class="widget-carousel">
+
+		<!-- SIMPLE INTEREST WIDGET -->
+		<div class="widget">
+		  <h2>Simple Interest Calculator</h2>
+		  <label for="principal">Amount (GBP):</label>
+		  <input type="number" id="principal" placeholder="Enter amount" />
+
+		  <label for="rate">Interest Rate (%):</label>
+		  <input type="range" id="rate" min="1" max="20" step="0.25" value="10.25" onchange="updateSliderValue('rate','rate_val')" />
+		  <span id="rate_val">10.25</span>%
+
+		  <label for="years">Number of Years:</label>
+		  <input list="year_options" id="years">
+		  <datalist id="year_options">
+			<option value="1">
+			<option value="2">
+			<option value="3">
+			<option value="4">
+			<option value="5">
+			<option value="6">
+			<option value="7">
+			<option value="8">
+			<option value="9">
+			<option value="10">
+		  </datalist>
+
+		  <button onclick="computeSimpleInterest()">Calculate</button>
+		  <p id="result"></p>
+		</div>
+
+		<!-- NVIDIA WIDGET -->
+		<div class="widget">
+		  <h2>NVIDIA 🎮</h2>
+		  <label for="nvidiaAmount">Investment (GBP):</label>
+		  <input type="range" id="nvidiaAmount" min="1" max="5000" value="1000" step="1" oninput="updateSliderValue('nvidiaAmount','nvidiaAmountVal')">
+		  <span id="nvidiaAmountVal">1000</span>
+		  <div class="investment-options">
+			<label><input type="radio" name="nvidiaDate" value="1999" checked> All-Time Low (Jun 18, 1999)</label>
+			<label><input type="radio" name="nvidiaDate" value="2023"> Breakout (Jan 30, 2023)</label>
+		  </div>
+		  <button onclick="computeNvidia()">Calculate</button>
+		  <p id="nvidiaResult"></p>
+		</div>
+
+		<!-- TESLA WIDGET -->
+		<div class="widget">
+		  <h2>Tesla ⚡</h2>
+		  <label for="teslaAmount">Investment (GBP):</label>
+		  <input type="range" id="teslaAmount" min="1" max="5000" value="1000" step="1" oninput="updateSliderValue('teslaAmount','teslaAmountVal')">
+		  <span id="teslaAmountVal">1000</span>
+		  <div class="investment-options">
+			<label><input type="radio" name="teslaDate" value="2010" checked> All-Time Low (Jun 29, 2010)</label>
+			<label><input type="radio" name="teslaDate" value="2019"> Breakout (Oct 1, 2019)</label>
+		  </div>
+		  <button onclick="computeTesla()">Calculate</button>
+		  <p id="teslaResult"></p>
+		</div>
+
+		<!-- META WIDGET -->
+		<div class="widget">
+		  <h2>Meta 📱</h2>
+		  <label for="metaAmount">Investment (GBP):</label>
+		  <input type="range" id="metaAmount" min="1" max="5000" value="1000" step="1" oninput="updateSliderValue('metaAmount','metaAmountVal')">
+		  <span id="metaAmountVal">1000</span>
+		  <div class="investment-options">
+			<label><input type="radio" name="metaDate" value="2012" checked> All-Time Low (Sep 4, 2012)</label>
+			<label><input type="radio" name="metaDate" value="2022"> Breakout (Nov 8, 2022)</label>
+		  </div>
+		  <button onclick="computeMeta()">Calculate</button>
+		  <p id="metaResult"></p>
+		</div>
+
+		<!-- Add other widgets below the same way -->
+
+	  </div>
+	</div>
+
+	<button class="carousel-arrow right" onclick="scrollCarousel(1)">&#8594;</button>
+  </div>
+
+  <footer>
+	© 2025 Patrick Cantillon
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
